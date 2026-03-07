@@ -1,16 +1,73 @@
 # CONTROL-OF-SPEED-AND-DIRECTION-OF-A-STEPPER-MOTOR-USING-ULTRASONIC-SENSOR-AND-HALL-EFFECT-SENSOR-
-this project demonstrates a simple and an easy method on how the speed and the direction of a stepper motor can be controlled by : the hall effect sensor and the ultrasonic sensor. The 2 white and red LEDs indicated the direction of the stepper motor. Tools : Arduino(C++)
+# Stepper Motor Speed and Direction Control using Ultrasonic and Hall Effect Sensors
+
+## Overview
+This project demonstrates the control of speed and direction of a stepper motor using an ultrasonic sensor and a hall effect sensor. The system uses an Arduino microcontroller to process sensor data and adjust the motor operation accordingly.
+
+The ultrasonic sensor detects the distance of an object and changes the motor speed based on the measured distance. The hall effect sensor provides feedback about the motor's rotation and direction.
+
+## Components Used
+- Arduino Uno
+- Ultrasonic Sensor (HC-SR04)
+- Hall Effect Sensor
+- Stepper Motor
+- Stepper Motor Driver
+- Breadboard
+- Connecting Wires
+- Power Supply
+
+## System Block Diagram
+<img width="536" height="703" alt="Screenshot 2026-03-06 215559" src="https://github.com/user-attachments/assets/7cdcf975-0fef-46be-8f41-f5b246b91aed" />
+
+
+## Circuit Diagram
+<img width="730" height="481" alt="image" src="https://github.com/user-attachments/assets/d702770b-f110-4286-9465-ad09f81664eb" />
+
+
+## Hardware Setup
+<img width="691" height="301" alt="image" src="https://github.com/user-attachments/assets/82171bc9-a1b0-4502-a46d-298f03db2ffb" />
+<img width="700" height="800" alt="Screenshot 2026-03-06 222007" src="https://github.com/user-attachments/assets/570bcd3a-840d-4ae2-857e-c98841415d1a" />
+
+
+## Working Principle
+1. The ultrasonic sensor measures the distance between the object and the sensor.
+2. The Arduino processes the sensor data.
+3. Based on the distance value, the speed of the stepper motor is adjusted.
+4. The hall effect sensor detects the motor rotation and provides feedback for direction and speed monitoring.
+
+## Features
+- Distance-based motor speed control
+- Direction monitoring using hall effect sensor
+- Real-time sensor feedback
+- Simple Arduino-based control system
+
+## Applications
+- Industrial automation systems
+- Robotics
+- Distance-based motor control systems
+- Smart mechanical control systems
+
+## Technologies Used
+- Arduino Programming
+- Embedded Systems
+- Sensor Integration
+- Motor Control Systems
+  
+## CODES
 For the code to work , the new ping master library was downloaded from [https://github.com/microflo/NewPing/blob/master/NewPing.h]
 #include <Stepper.h>
+
 // Define number of steps per revolution:
 const int stepsPerRevolution = 48;
 // Give the motor control pins names:
+
 #define pwmA 3
 #define pwmB 11
 #define brakeA 9
 #define brakeB 8
 #define dirA 12
 #define dirB 13
+
 // Initialize the stepper library on the motor shield:
 Stepper myStepper = Stepper(stepsPerRevolution, dirA, dirB);
 #include <NewPing.h>
@@ -97,14 +154,11 @@ void stopmotor(){
   digitalWrite(brakeB, HIGH);
   
   }
- 
-Fig a: schematic diagram for the connections
-<img width="730" height="481" alt="image" src="https://github.com/user-attachments/assets/374f2d13-df77-4e38-940b-bf38d74d0171" />
 
-<img width="268" height="352" alt="image" src="https://github.com/user-attachments/assets/75e33441-641f-4871-a376-20baf22c55ad" />
-Fig 1: the stepper motor rotates in the clockwise direction
-<img width="691" height="301" alt="image" src="https://github.com/user-attachments/assets/bbb5d47b-dbc1-4ad1-a81d-63afb509f2f5" />
 
-<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/a77497d5-4b2f-4b9c-8b70-bb871c4a8a6d" />
+
+## Author
+Disha Harwalkar  
+M.Sc. Electrical & Electronic Engineering
 
 
